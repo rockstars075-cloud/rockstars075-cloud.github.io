@@ -30,11 +30,54 @@ addEventListener('dragover',e=>{e.preventDefault()});addEventListener('drop',e=>
 
 /* result */
 function showRes(b,w,h,msg,t,good){
-if(S.resUrl)URL.revokeObjectURL(S.resUrl);S.resUrl=URL.createObjectURL(b);
+if(S.resUrl)URL.revokeObjectURL(S.resUrl);
+let currentBlob=b,baseUrl=URL.createObjectURL(b),previewUrl=baseUrl,renderSeq=0;
+S.resUrl=baseUrl;
 const d=(b.size/S.file.size-1)*100,pct=d<=0?Math.round(-d)+'% smaller':Math.round(d)+'% larger',r=$('#res');r.hidden=false;
-r.innerHTML=`<h2>Result</h2><div class="cmp"><figure><figcaption>Original: ${S.img.naturalWidth}×${S.img.naturalHeight} px, ${kb(S.file.size)}</figcaption><img alt="Original" src="${S.url}"></figure><figure><figcaption>Result: ${w}×${h} px, ${kb(b.size)} (${pct})</figcaption><img alt="Result" src="${S.resUrl}"></figure></div><p class="msg ${good===false?'warn':''}">${msg}</p><div class="row"><input id="fn" aria-label="File name"><button class="pri" id="dl">Download ${t==='jpeg'?'JPG':t.toUpperCase()}</button><button class="pri" id="dp">Download PDF</button></div><div class="row"><button class="chip" id="uc">Continue editing this result with another tool</button></div><p class="mu" style="font-size:12px;margin-top:8px">Tip: you can also press and hold the result image and choose Save image.</p>`;
+r.innerHTML=`<h2>Result</h2><div class="cmp"><figure><figcaption>Original: ${S.img.naturalWidth}×${S.img.naturalHeight} px, ${kb(S.file.size)}</figcaption><img alt="Original" src="${S.url}"></figure><figure><figcaption>Result: <span id="result-meta">${w}×${h} px, ${kb(b.size)} (${pct})</span></figcaption><img id="result-preview" alt="Result" src="${previewUrl}"></figure></div><p class="msg ${good===false?'warn':''}">${msg}</p>
+<section class="result-adjust" aria-label="Photo correction tools">
+<h3>Photo correction</h3><p class="mu">Adjust the finished photo. Your changes will also be included in JPG and PDF downloads.</p>
+<div class="result-sliders">
+<label>Brightness <b id="rbv">100%</b><input id="rb" type="range" min="50" max="160" value="100"></label>
+<label>Contrast <b id="rcv">100%</b><input id="rc" type="range" min="50" max="160" value="100"></label>
+<label>Color / Saturation <b id="rsv">100%</b><input id="rs" type="range" min="0" max="200" value="100"></label>
+<label>Warmth <b id="rwv">0</b><input id="rw" type="range" min="-50" max="50" value="0"></label>
+</div><div class="row"><button class="chip" id="rrst" type="button">Reset corrections</button></div>
+<p class="mu" id="result-adjust-status" style="font-size:12px;margin-top:6px" aria-live="polite">No extra corrections applied.</p>
+</section>
+<div class="row"><input id="fn" aria-label="File name"><button class="pri" id="dl">Download ${t==='jpeg'?'JPG':t.toUpperCase()}</button><button class="pri" id="dp">Download PDF</button></div><div class="row"><button class="chip" id="uc">Continue editing this result with another tool</button></div><p class="mu" style="font-size:12px;margin-top:8px">Tip: you can also press and hold the result image and choose Save image.</p>`;
 const fn=$('#fn'),dl=$('#dl'),ext=t==='jpeg'?'jpg':t;fn.value=`Shehzad-${++SER}-${w}x${h}`;
-dl.onclick=()=>saveFile(shz(fn.value)+'.'+ext,b);$('#uc').onclick=()=>useRes(b,t);$('#dp').onclick=async()=>{try{saveFile(shz(fn.value)+'.pdf',await pdfFrom(b))}catch(e){toast('PDF failed: '+e.message)}};log(`${T[S.tool][1]}: ${S.name} → ${w}×${h} ${ext.toUpperCase()}, ${kb(b.size)}`);r.scrollIntoView({behavior:'smooth',block:'nearest'})}
+const originalImg=new Image();
+originalImg.onload=()=>{};
+originalImg.src=baseUrl;
+const controls={b:$('#rb'),c:$('#rc'),s:$('#rs'),w:$('#rw')};
+const values=()=>({b:+controls.b.value,c:+controls.c.value,s:+controls.s.value,w:+controls.w.value});
+const showValues=()=>{const v=values();$('#rbv').textContent=v.b+'%';$('#rcv').textContent=v.c+'%';$('#rsv').textContent=v.s+'%';$('#rwv').textContent=v.w>0?'+'+v.w:v.w};
+const render=async()=>{
+const seq=++renderSeq, v=values(), status=$('#result-adjust-status');
+showValues();
+try{
+await originalImg.decode();
+const c=cv(w,h),x=c.getContext('2d',{willReadFrequently:false});
+x.filter=`brightness(${v.b}%) contrast(${v.c}%) saturate(${v.s}%)`;
+x.drawImage(originalImg,0,0,w,h);x.filter='none';
+if(v.w!==0){x.globalCompositeOperation='soft-light';x.fillStyle=v.w>0?`rgba(255,145,65,${Math.abs(v.w)/160})`:`rgba(55,125,255,${Math.abs(v.w)/190})`;x.fillRect(0,0,w,h);x.globalCompositeOperation='source-over'}
+const out=await toBlob(flat(c,t),t,t==='jpeg'?.94:t==='webp'?.94:1);
+if(seq!==renderSeq||!out)return;
+currentBlob=out;
+const next=URL.createObjectURL(out),old=previewUrl;previewUrl=next;S.resUrl=next;$('#result-preview').src=next;setTimeout(()=>{if(old!==baseUrl)URL.revokeObjectURL(old)},1000);
+$('#result-meta').textContent=`${w}×${h} px, ${kb(out.size)}`;
+status.textContent='Corrections applied to preview and download.';
+}catch(e){status.textContent='Could not apply these corrections: '+e.message}
+};
+Object.values(controls).forEach(el=>el.addEventListener('input',()=>{showValues();render()}));
+$('#rrst').onclick=()=>{controls.b.value=100;controls.c.value=100;controls.s.value=100;controls.w.value=0;showValues();render()};
+dl.onclick=()=>saveFile(shz(fn.value)+'.'+ext,currentBlob);
+$('#uc').onclick=()=>useRes(currentBlob,t);
+$('#dp').onclick=async()=>{try{saveFile(shz(fn.value)+'.pdf',await pdfFrom(currentBlob))}catch(e){toast('PDF failed: '+e.message)}};
+log(`${T[S.tool][1]}: ${S.name} → ${w}×${h} ${ext.toUpperCase()}, ${kb(b.size)}`);
+r.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
 async function fin(c,t,q,msg){try{const b=await toBlob(flat(c,t),t,q);if(!b||b.type!==MIME[t]){toast('This browser can’t encode '+t.toUpperCase()+'. Try JPG or PNG.');return}
 let n=msg;if(t==='jpeg'&&/png|webp/.test(S.file.type))n+=' JPG has no transparency, so transparent areas were filled white.';
 if(t==='png')n+=' PNG is lossless, so the quality slider does not apply.';showRes(b,c.width,c.height,n,t)}catch(e){toast('Processing failed: '+e.message)}}
