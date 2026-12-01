@@ -49,42 +49,17 @@ function showRes(b,w,h,msg,t,good){
  </div>
  <p class="mu" id="bgStatus" role="status" style="font-size:12px;margin:9px 0 0">Original background selected.</p>
  </section>
- <section class="photo-adjust" style="margin:16px 0;padding:14px;border:1px solid var(--bd);border-radius:16px;background:var(--in)">
- <h3 style="margin:0 0 6px;font-size:17px">Photo Correction</h3>
- <p class="mu" style="font-size:13px;margin:0 0 12px">Adjust your finished photo. Changes are included in downloads.</p>
- <div style="display:grid;grid-template-columns:1fr;gap:12px">
- ${[['brightness','Brightness',50],['contrast','Contrast',50],['saturation','Color / Saturation',50],['warmth','Warmth',0]].map(([id,label,val])=>`<label for="adj-${id}" style="display:block;font-size:14px"><span style="display:flex;justify-content:space-between;gap:10px;margin-bottom:5px"><b>${label}</b><output id="adj-${id}-v">${val===50?'100':val}</output></span><input id="adj-${id}" type="range" min="${id==='warmth'?-50:0}" max="${id==='warmth'?50:100}" value="${val}" step="1" style="width:100%"></label>`).join('')}
- </div>
- <div class="row" style="margin-top:12px"><button type="button" class="chip" id="adjReset">Reset adjustments</button></div>
- <p class="mu" id="adjStatus" role="status" style="font-size:12px;margin:8px 0 0">All adjustments are at their default values.</p>
- </section>
  <div class="row"><input id="fn" aria-label="File name"><button class="pri" id="dl">Download ${t==='jpeg'?'JPG':t.toUpperCase()}</button><button class="pri" id="dp">Download PDF</button></div>
  <div class="row"><button class="chip" id="uc">Continue editing this result with another tool</button></div>
  <p class="mu" style="font-size:12px;margin-top:8px">Tip: you can also press and hold the result image and choose Save image.</p>`;
  const fn=$('#fn'),dl=$('#dl'),ext=t==='jpeg'?'jpg':t;
  fn.value=`Shehzad-${++SER}-${w}x${h}`;
- let currentBlob=b,adjustBaseBlob=b,working=false,adjusting=false,adjustTimer=null;
- const adjustmentValues={brightness:50,contrast:50,saturation:50,warmth:0};
- const renderAdjustments=async()=>{
-   if(adjusting)return;adjusting=true;
-   try{
-     const bitmap=await createImageBitmap(adjustBaseBlob);
-     const canvas=cv(bitmap.width,bitmap.height),ctx=canvas.getContext('2d');
-     const br=adjustmentValues.brightness/50,co=adjustmentValues.contrast/50,sa=adjustmentValues.saturation/50,wa=adjustmentValues.warmth;
-     ctx.filter=`brightness(${br}) contrast(${co}) saturate(${sa}) sepia(${Math.abs(wa)/100})`;
-     ctx.drawImage(bitmap,0,0);bitmap.close();
-     if(wa!==0){ctx.filter='none';ctx.globalCompositeOperation='source-atop';ctx.fillStyle=wa>0?`rgba(255,145,45,${Math.abs(wa)/350})`:`rgba(55,145,255,${Math.abs(wa)/350})`;ctx.fillRect(0,0,canvas.width,canvas.height);ctx.globalCompositeOperation='source-over'}
-     const out=await toBlob(flat(canvas,t),t,t==='png'?undefined:.92);
-     if(out){if(S.resUrl)URL.revokeObjectURL(S.resUrl);currentBlob=out;S.resUrl=URL.createObjectURL(out);$('#resPreview').src=S.resUrl;$('#resSize').textContent=kb(out.size);updateDownloads();$('#adjStatus').textContent='Adjustments applied. Your downloads will include these changes.'}
-   }catch(e){toast('Could not apply photo adjustments: '+e.message)}finally{adjusting=false}
- };
+ let currentBlob=b,working=false;
  const updateDownloads=()=>{
    dl.onclick=()=>saveFile(shz(fn.value)+'.'+ext,currentBlob);
    $('#dp').onclick=async()=>{try{saveFile(shz(fn.value)+'.pdf',await pdfFrom(currentBlob))}catch(e){toast('PDF failed: '+e.message)}};
  };
  updateDownloads();
- ['brightness','contrast','saturation','warmth'].forEach(id=>{const el=$('#adj-'+id),out=$('#adj-'+id+'-v');el.addEventListener('input',()=>{adjustmentValues[id]=+el.value;out.textContent=id==='brightness'||id==='contrast'||id==='saturation'?Math.round(+el.value*2)+'%':el.value;clearTimeout(adjustTimer);adjustTimer=setTimeout(renderAdjustments,180)})});
- $('#adjReset').onclick=()=>{adjustmentValues.brightness=50;adjustmentValues.contrast=50;adjustmentValues.saturation=50;adjustmentValues.warmth=0;['brightness','contrast','saturation','warmth'].forEach(id=>{$('#adj-'+id).value=adjustmentValues[id];$('#adj-'+id+'-v').textContent=id==='brightness'||id==='contrast'||id==='saturation'?'100':'0'});currentBlob=adjustBaseBlob; if(S.resUrl)URL.revokeObjectURL(S.resUrl);S.resUrl=URL.createObjectURL(currentBlob);$('#resPreview').src=S.resUrl;$('#resSize').textContent=`${kb(currentBlob.size)} (${pct})`;$('#adjStatus').textContent='Adjustments reset. Background selection is preserved.';updateDownloads()};
  $('#uc').onclick=()=>useRes(currentBlob,t);
  const choices=[...r.querySelectorAll('.bg-choice')];
  const setSelected=value=>choices.forEach(btn=>{const on=btn.dataset.bg===value;btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',String(on))});
@@ -92,7 +67,7 @@ function showRes(b,w,h,msg,t,good){
    const color=btn.dataset.bg;
    if(working)return;
    if(color==='original'){
-     currentBlob=b;adjustBaseBlob=b;
+     currentBlob=b;
      if(S.resUrl)URL.revokeObjectURL(S.resUrl);
      S.resUrl=URL.createObjectURL(currentBlob);
      $('#resPreview').src=S.resUrl;
@@ -113,7 +88,7 @@ function showRes(b,w,h,msg,t,good){
      const changed=bgComp(baseCanvas,alpha,color);
      const out=await toBlob(flat(changed,t),t,t==='png'?undefined:.92);
      if(!out)throw new Error('Could not create the updated image');
-     currentBlob=out;adjustBaseBlob=out;
+     currentBlob=out;
      if(S.resUrl)URL.revokeObjectURL(S.resUrl);
      S.resUrl=URL.createObjectURL(currentBlob);
      $('#resPreview').src=S.resUrl;
