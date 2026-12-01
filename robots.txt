@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://YOUR-SITE-ADDRESS/sitemap.xml
+Sitemap: https://shehzadeditpics.github.io/sitemap.xml
