@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s);
 let SER=0;const shz=n=>'Shehzad-'+safe(n).replace(/^shehzad[-_ ]*/i,'');
 const S={img:null,file:null,name:'image',tool:'home',url:null,resUrl:null};
-const FORMS=[['birth-registration-form.html','Birth Form','NADRA Birth Registration Form'],['marriage-registration-form.html','Marriage Form','NADRA Marriage Registration Form'],['death-registration-form.html','Death Form','NADRA Death Registration Form']];
+const FORMS=[['birth-registration-form.html','Birth Form','NADRA Birth Registration Form','📄'],['marriage-registration-form.html','Marriage Form','NADRA Marriage Registration Form','📄'],['death-registration-form.html','Death Form','NADRA Death Registration Form','📄'],['id-photo-160x200.html','ID Photo','ID Photo 160 × 200 (Auto Crop)','📷']];
 const T={home:['◈','Home'],resize:['⤢','Resize'],crop:['⛶','Crop'],compress:['⇩','Compress'],convert:['⇄','Convert'],passport:['▣','Passport'],enhance:['✦','Edit'],ink:['✎','Ink PNG'],bulk:['▤','Bulk'],info:['ⓘ','Info'],about:['?','About & FAQ']};
 const MIME={jpeg:'image/jpeg',png:'image/png',webp:'image/webp'};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -16,7 +16,7 @@ function flat(c,t){if(t!=='jpeg')return c;const d=cv(c.width,c.height),x=d.getCo
 function sizeOk(w,h){if(!(w>=1&&h>=1)){toast('Enter a width and height of at least 1 px.');return false}if(w>16384||h>16384||w*h>5e7){toast('That size is too large for a browser to process safely (max 16,384 px per side, 50 megapixels).');return false}return true}
 
 /* nav */
-function buildNav(){{const fp=[...document.querySelectorAll('#seo p')].pop();if(fp&&!fp.dataset.f){fp.dataset.f=1;fp.insertAdjacentHTML('beforeend',FORMS.map(f=>`<a href="${f[0]}">${f[2]}</a> · `).join(''))}}$('#nav').innerHTML='<div class="brand">Shehzad Pic Resize <i>Pro</i></div>'+Object.entries(T).map(([k,v])=>`<button data-t="${k}" class="${S.tool===k?'on':''}" ${S.tool===k?'aria-current="page"':''}><span aria-hidden="true">${v[0]}</span>${v[1]}</button>`).join('')+FORMS.map(f=>`<a href="${f[0]}"><span aria-hidden="true">📄</span>${f[1]}</a>`).join('')+'<div class="sp"></div><button id="up"><span aria-hidden="true">⬆</span>Upload</button><button id="th"><span aria-hidden="true">◐</span><span class="lbl">Theme</span></button>';
+function buildNav(){{const fp=[...document.querySelectorAll('#seo p')].pop();if(fp&&!fp.dataset.f){fp.dataset.f=1;fp.insertAdjacentHTML('beforeend',FORMS.map(f=>`<a href="${f[0]}">${f[2]}</a> · `).join(''))}}$('#nav').innerHTML='<div class="brand">Shehzad Pic Resize <i>Pro</i></div>'+Object.entries(T).map(([k,v])=>`<button data-t="${k}" class="${S.tool===k?'on':''}" ${S.tool===k?'aria-current="page"':''}><span aria-hidden="true">${v[0]}</span>${v[1]}</button>`).join('')+FORMS.map(f=>`<a href="${f[0]}"><span aria-hidden="true">${f[3]}</span>${f[1]}</a>`).join('')+'<div class="sp"></div><button id="up"><span aria-hidden="true">⬆</span>Upload</button><button id="th"><span aria-hidden="true">◐</span><span class="lbl">Theme</span></button>';
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t)nav(b.dataset.t);else if(b.id==='up')$('#file').click();else if(b.id==='th'){const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'}}}
 
 /* loading */
