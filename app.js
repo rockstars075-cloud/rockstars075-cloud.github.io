@@ -94,16 +94,17 @@ $('#tool').innerHTML=`<div class="row" style="margin-top:0">${[['Free',0],['1:1'
 <div class="grid" style="margin-top:12px"><label>X (px)<input id="cx" type="number"></label><label>Y (px)<input id="cy" type="number"></label><label>Width (px)<input id="cw" type="number"></label><label>Height (px)<input id="ch" type="number"></label></div>
 <div class="grid" style="margin-top:12px">${FQ()}${bgUI()}</div><div class="row"><button class="pri" id="go">Crop image</button></div>`;bindQ();
 const c=$('#cv'),x=c.getContext('2d');
+function hp(){const r=c.getBoundingClientRect(),s=r.width/c.width||1,hr=24/s;return{s,hr,x:Math.min((C.x+C.w)*k,c.width-hr-3),y:Math.min((C.y+C.h)*k,c.height-hr-3)}}
 function build(){const q=rot%2,w=q?I.naturalHeight:I.naturalWidth,h=q?I.naturalWidth:I.naturalHeight;src=cv(w,h);const s=src.getContext('2d');s.translate(w/2,h/2);s.scale(fx,fy);s.rotate(rot*Math.PI/2);s.drawImage(I,-I.naturalWidth/2,-I.naturalHeight/2);
 k=Math.min(1,900/w);c.width=Math.round(w*k);c.height=Math.round(h*k);setR(ar)}
 function setR(r){ar=r||null;let w=src.width,h=src.height;if(ar){h=w/ar;if(h>src.height){h=src.height;w=h*ar}}C={x:Math.round((src.width-w)/2),y:Math.round((src.height-h)/2),w:Math.round(w),h:Math.round(h)};draw()}
 function draw(){x.clearRect(0,0,c.width,c.height);x.drawImage(src,0,0,c.width,c.height);x.fillStyle='rgba(3,8,25,.62)';x.fillRect(0,0,c.width,c.height);
-x.drawImage(src,C.x,C.y,C.w,C.h,C.x*k,C.y*k,C.w*k,C.h*k);x.strokeStyle='#27d3f2';x.lineWidth=2;x.strokeRect(C.x*k,C.y*k,C.w*k,C.h*k);x.fillStyle='#27d3f2';x.beginPath();x.arc((C.x+C.w)*k,(C.y+C.h)*k,Math.max(7,c.width/70),0,7);x.fill();
+x.drawImage(src,C.x,C.y,C.w,C.h,C.x*k,C.y*k,C.w*k,C.h*k);x.strokeStyle='#27d3f2';x.lineWidth=2;x.strokeRect(C.x*k,C.y*k,C.w*k,C.h*k);const h=hp();x.fillStyle='#27d3f2';x.strokeStyle='#fff';x.lineWidth=3/h.s;x.beginPath();x.arc(h.x,h.y,h.hr,0,7);x.fill();x.stroke();
 $('#cx').value=C.x;$('#cy').value=C.y;$('#cw').value=C.w;$('#ch').value=C.h}
 const pos=e=>{const r=c.getBoundingClientRect(),f=c.width/r.width/k;return{x:(e.clientX-r.left)*f,y:(e.clientY-r.top)*f,d:r.width/src.width}};
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
-c.onpointerdown=e=>{const p=pos(e),dx=(C.x+C.w-p.x)*p.d,dy=(C.y+C.h-p.y)*p.d;
-if(Math.hypot(dx,dy)<26)drag='r';else if(p.x>=C.x&&p.x<=C.x+C.w&&p.y>=C.y&&p.y<=C.y+C.h)drag='m';else drag=null;if(drag){drag={m:drag,p};c.setPointerCapture(e.pointerId)}};
+c.onpointerdown=e=>{const p=pos(e),r0=c.getBoundingClientRect(),h=hp();
+if(Math.hypot(e.clientX-(r0.left+h.x*h.s),e.clientY-(r0.top+h.y*h.s))<56)drag='r';else if(p.x>=C.x&&p.x<=C.x+C.w&&p.y>=C.y&&p.y<=C.y+C.h)drag='m';else drag=null;if(drag){drag={m:drag,p};c.setPointerCapture(e.pointerId)}};
 c.onpointermove=e=>{if(!drag)return;const p=pos(e),dx=p.x-drag.p.x,dy=p.y-drag.p.y;drag.p=p;
 if(drag.m==='m'){C.x=Math.round(cl(C.x+dx,0,src.width-C.w));C.y=Math.round(cl(C.y+dy,0,src.height-C.h))}
 else{let w=cl(C.w+dx,10,src.width-C.x),h=ar?w/ar:cl(C.h+dy,10,src.height-C.y);if(ar&&h>src.height-C.y){h=src.height-C.y;w=h*ar}C.w=Math.round(w);C.h=Math.round(h)}draw()};
