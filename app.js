@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s);
 let SER=0;const shz=n=>'Shehzad-'+safe(n).replace(/^shehzad[-_ ]*/i,'');
 const S={img:null,file:null,name:'image',tool:'home',url:null,resUrl:null};
-const FORMS=[['birth-registration-form.html','Birth Form','NADRA Birth Registration Form'],['marriage-registration-form.html','Marriage Form','NADRA Marriage Registration Form'],['death-registration-form.html','Death Form','NADRA Death Registration Form']];
+const FORMS=[['birth-registration-form.html','Birth Form','NADRA Birth Registration Form','📄'],['marriage-registration-form.html','Marriage Form','NADRA Marriage Registration Form','📄'],['death-registration-form.html','Death Form','NADRA Death Registration Form','📄'],['id-photo-160x200.html','ID Photo','ID Photo 160 × 200 (Auto Crop)','📷']];
 const T={home:['◈','Home'],resize:['⤢','Resize'],crop:['⛶','Crop'],compress:['⇩','Compress'],convert:['⇄','Convert'],passport:['▣','Passport'],enhance:['✦','Edit'],ink:['✎','Ink PNG'],bulk:['▤','Bulk'],info:['ⓘ','Info'],about:['?','About & FAQ']};
 const MIME={jpeg:'image/jpeg',png:'image/png',webp:'image/webp'};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -16,7 +16,7 @@ function flat(c,t){if(t!=='jpeg')return c;const d=cv(c.width,c.height),x=d.getCo
 function sizeOk(w,h){if(!(w>=1&&h>=1)){toast('Enter a width and height of at least 1 px.');return false}if(w>16384||h>16384||w*h>5e7){toast('That size is too large for a browser to process safely (max 16,384 px per side, 50 megapixels).');return false}return true}
 
 /* nav */
-function buildNav(){{const fp=[...document.querySelectorAll('#seo p')].pop();if(fp&&!fp.dataset.f){fp.dataset.f=1;fp.insertAdjacentHTML('beforeend',FORMS.map(f=>`<a href="${f[0]}">${f[2]}</a> · `).join(''))}}$('#nav').innerHTML='<div class="brand">Shehzad Pic Resize <i>Pro</i></div>'+Object.entries(T).map(([k,v])=>`<button data-t="${k}" class="${S.tool===k?'on':''}" ${S.tool===k?'aria-current="page"':''}><span aria-hidden="true">${v[0]}</span>${v[1]}</button>`).join('')+FORMS.map(f=>`<a href="${f[0]}"><span aria-hidden="true">📄</span>${f[1]}</a>`).join('')+'<div class="sp"></div><button id="up"><span aria-hidden="true">⬆</span>Upload</button><button id="th"><span aria-hidden="true">◐</span><span class="lbl">Theme</span></button>';
+function buildNav(){{const fp=[...document.querySelectorAll('#seo p')].pop();if(fp&&!fp.dataset.f){fp.dataset.f=1;fp.insertAdjacentHTML('beforeend',FORMS.map(f=>`<a href="${f[0]}">${f[2]}</a> · `).join(''))}}$('#nav').innerHTML='<div class="brand">Shehzad Pic Resize <i>Pro</i></div>'+Object.entries(T).map(([k,v])=>`<button data-t="${k}" class="${S.tool===k?'on':''}" ${S.tool===k?'aria-current="page"':''}><span aria-hidden="true">${v[0]}</span>${v[1]}</button>`).join('')+FORMS.map(f=>`<a href="${f[0]}"><span aria-hidden="true">${f[3]}</span>${f[1]}</a>`).join('')+'<div class="sp"></div><button id="up"><span aria-hidden="true">⬆</span>Upload</button><button id="th"><span aria-hidden="true">◐</span><span class="lbl">Theme</span></button>';
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t)nav(b.dataset.t);else if(b.id==='up')$('#file').click();else if(b.id==='th'){const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'}}}
 
 /* loading */
@@ -30,80 +30,11 @@ addEventListener('dragover',e=>{e.preventDefault()});addEventListener('drop',e=>
 
 /* result */
 function showRes(b,w,h,msg,t,good){
- if(S.resUrl)URL.revokeObjectURL(S.resUrl);
- S.resUrl=URL.createObjectURL(b);
- const d=(b.size/S.file.size-1)*100,pct=d<=0?Math.round(-d)+'% smaller':Math.round(d)+'% larger',r=$('#res');
- r.hidden=false;
- r.innerHTML=`<h2>Result</h2>
- <div class="cmp"><figure><figcaption>Original: ${S.img.naturalWidth}×${S.img.naturalHeight} px, ${kb(S.file.size)}</figcaption><img alt="Original" src="${S.url}"></figure>
- <figure><figcaption>Result: ${w}×${h} px, <span id="resSize">${kb(b.size)} (${pct})</span></figcaption><img id="resPreview" alt="Result" src="${S.resUrl}"></figure></div>
- <p class="msg ${good===false?'warn':''}">${msg}</p>
- <section class="bg-picker" style="margin:16px 0;padding:14px;border:1px solid var(--bd);border-radius:16px;background:var(--in)">
- <h3 style="margin:0 0 8px;font-size:17px">Choose Background Color</h3>
- <p class="mu" style="font-size:13px;margin:0 0 10px">Select a background for your finished photo.</p>
- <div class="row" style="margin-top:0;gap:10px">
- <button type="button" class="chip bg-choice" data-bg="#0875F5" aria-pressed="false"><span style="display:inline-block;width:15px;height:15px;border-radius:50%;background:#0875F5;border:1px solid #777;vertical-align:-3px;margin-right:5px"></span>Blue</button>
- <button type="button" class="chip bg-choice" data-bg="#FFFFFF" aria-pressed="false"><span style="display:inline-block;width:15px;height:15px;border-radius:50%;background:#fff;border:1px solid #777;vertical-align:-3px;margin-right:5px"></span>White</button>
- <button type="button" class="chip bg-choice" data-bg="#000000" aria-pressed="false"><span style="display:inline-block;width:15px;height:15px;border-radius:50%;background:#000;border:1px solid #777;vertical-align:-3px;margin-right:5px"></span>Black</button>
- <button type="button" class="chip bg-choice" data-bg="original" aria-pressed="true">Original</button>
- </div>
- <p class="mu" id="bgStatus" role="status" style="font-size:12px;margin:9px 0 0">Original background selected.</p>
- </section>
- <div class="row"><input id="fn" aria-label="File name"><button class="pri" id="dl">Download ${t==='jpeg'?'JPG':t.toUpperCase()}</button><button class="pri" id="dp">Download PDF</button></div>
- <div class="row"><button class="chip" id="uc">Continue editing this result with another tool</button></div>
- <p class="mu" style="font-size:12px;margin-top:8px">Tip: you can also press and hold the result image and choose Save image.</p>`;
- const fn=$('#fn'),dl=$('#dl'),ext=t==='jpeg'?'jpg':t;
- fn.value=`Shehzad-${++SER}-${w}x${h}`;
- let currentBlob=b,working=false;
- const updateDownloads=()=>{
-   dl.onclick=()=>saveFile(shz(fn.value)+'.'+ext,currentBlob);
-   $('#dp').onclick=async()=>{try{saveFile(shz(fn.value)+'.pdf',await pdfFrom(currentBlob))}catch(e){toast('PDF failed: '+e.message)}};
- };
- updateDownloads();
- $('#uc').onclick=()=>useRes(currentBlob,t);
- const choices=[...r.querySelectorAll('.bg-choice')];
- const setSelected=value=>choices.forEach(btn=>{const on=btn.dataset.bg===value;btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',String(on))});
- choices.forEach(btn=>btn.addEventListener('click',async()=>{
-   const color=btn.dataset.bg;
-   if(working)return;
-   if(color==='original'){
-     currentBlob=b;
-     if(S.resUrl)URL.revokeObjectURL(S.resUrl);
-     S.resUrl=URL.createObjectURL(currentBlob);
-     $('#resPreview').src=S.resUrl;
-     $('#resSize').textContent=`${kb(currentBlob.size)} (${pct})`;
-     $('#bgStatus').textContent='Original background selected.';
-     setSelected('original');updateDownloads();return;
-   }
-   if(w*h>16000000){toast('This image is too large for background replacement. Resize it smaller first.');return}
-   working=true;choices.forEach(x=>x.disabled=true);
-   $('#bgStatus').textContent='Changing background… this may take a few seconds.';
-   try{
-     let baseCanvas;
-     const bitmap=await createImageBitmap(b);
-     baseCanvas=cv(bitmap.width,bitmap.height);
-     baseCanvas.getContext('2d').drawImage(bitmap,0,0);
-     bitmap.close();
-     const alpha=await bgAlpha(baseCanvas);
-     const changed=bgComp(baseCanvas,alpha,color);
-     const out=await toBlob(flat(changed,t),t,t==='png'?undefined:.92);
-     if(!out)throw new Error('Could not create the updated image');
-     currentBlob=out;
-     if(S.resUrl)URL.revokeObjectURL(S.resUrl);
-     S.resUrl=URL.createObjectURL(currentBlob);
-     $('#resPreview').src=S.resUrl;
-     $('#resSize').textContent=kb(currentBlob.size);
-     $('#bgStatus').textContent=(color==='#0875F5'?'Blue':color==='#FFFFFF'?'White':'Black')+' background applied. Downloads will use this background.';
-     setSelected(color);updateDownloads();
-   }catch(e){
-     console.error(e);
-     $('#bgStatus').textContent='Background could not be changed. Please try again or use a smaller photo.';
-     toast('Background change failed: '+(e.message||'Please try again.'));
-   }finally{working=false;choices.forEach(x=>x.disabled=false)}
- }));
- log(`${T[S.tool][1]}: ${S.name} → ${w}×${h} ${ext.toUpperCase()}, ${kb(b.size)}`);
- r.scrollIntoView({behavior:'smooth',block:'nearest'})
-}
+if(S.resUrl)URL.revokeObjectURL(S.resUrl);S.resUrl=URL.createObjectURL(b);
+const d=(b.size/S.file.size-1)*100,pct=d<=0?Math.round(-d)+'% smaller':Math.round(d)+'% larger',r=$('#res');r.hidden=false;
+r.innerHTML=`<h2>Result</h2><div class="cmp"><figure><figcaption>Original: ${S.img.naturalWidth}×${S.img.naturalHeight} px, ${kb(S.file.size)}</figcaption><img alt="Original" src="${S.url}"></figure><figure><figcaption>Result: ${w}×${h} px, ${kb(b.size)} (${pct})</figcaption><img alt="Result" src="${S.resUrl}"></figure></div><p class="msg ${good===false?'warn':''}">${msg}</p><div class="row"><input id="fn" aria-label="File name"><button class="pri" id="dl">Download ${t==='jpeg'?'JPG':t.toUpperCase()}</button><button class="pri" id="dp">Download PDF</button></div><div class="row"><button class="chip" id="uc">Continue editing this result with another tool</button></div><p class="mu" style="font-size:12px;margin-top:8px">Tip: you can also press and hold the result image and choose Save image.</p>`;
+const fn=$('#fn'),dl=$('#dl'),ext=t==='jpeg'?'jpg':t;fn.value=`Shehzad-${++SER}-${w}x${h}`;
+dl.onclick=()=>saveFile(shz(fn.value)+'.'+ext,b);$('#uc').onclick=()=>useRes(b,t);$('#dp').onclick=async()=>{try{saveFile(shz(fn.value)+'.pdf',await pdfFrom(b))}catch(e){toast('PDF failed: '+e.message)}};log(`${T[S.tool][1]}: ${S.name} → ${w}×${h} ${ext.toUpperCase()}, ${kb(b.size)}`);r.scrollIntoView({behavior:'smooth',block:'nearest'})}
 async function fin(c,t,q,msg){try{const b=await toBlob(flat(c,t),t,q);if(!b||b.type!==MIME[t]){toast('This browser can’t encode '+t.toUpperCase()+'. Try JPG or PNG.');return}
 let n=msg;if(t==='jpeg'&&/png|webp/.test(S.file.type))n+=' JPG has no transparency, so transparent areas were filled white.';
 if(t==='png')n+=' PNG is lossless, so the quality slider does not apply.';showRes(b,c.width,c.height,n,t)}catch(e){toast('Processing failed: '+e.message)}}
