@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s);
 let SER=0;const shz=n=>'Shehzad-'+safe(n).replace(/^shehzad[-_ ]*/i,'');
 const S={img:null,file:null,name:'image',tool:'home',url:null,resUrl:null};
-const FORMS=[['birth-registration-form.html','Birth Form','NADRA Birth Registration Form','📄'],['marriage-registration-form.html','Marriage Form','NADRA Marriage Registration Form','📄'],['death-registration-form.html','Death Form','NADRA Death Registration Form','📄'],['id-photo-160x200.html','ID Photo','ID Photo 160 × 200 (Auto Crop)','📷']];
+const FORMS=[['birth-registration-form.html','Birth Form','NADRA Birth Registration Form','📄'],['marriage-registration-form.html','Marriage Form','NADRA Marriage Registration Form','📄'],['cnic-merger.html','CNIC Merge','CNIC Front + Back Merger','📄'],['death-registration-form.html','Death Form','NADRA Death Registration Form','📄'],['id-photo-160x200.html','ID Photo','ID Photo 160 × 200 (Auto Crop)','📷']];
 const T={home:['◈','Home'],ai:['✦','AI Upscale'],resize:['⤢','Resize'],crop:['⛶','Crop'],compress:['⇩','Compress'],convert:['⇄','Convert'],passport:['▣','Passport'],enhance:['✧','Edit'],ink:['✎','Ink PNG'],bulk:['▤','Bulk'],info:['ⓘ','Info'],about:['?','About & FAQ']};
 const MIME={jpeg:'image/jpeg',png:'image/png',webp:'image/webp'};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
