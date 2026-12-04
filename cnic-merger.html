@@ -57,7 +57,8 @@ input[type=range]{width:100%;accent-color:var(--p)}
           <div class="slot" id="s0"></div>
           <div class="slot" id="s1"></div>
         </div>
-        <div class="row" style="margin-top:10px"><button class="btn sm ghost" id="swap">Swap front and back</button></div>
+        <label class="chk" style="margin-top:12px"><input type="checkbox" id="ac" checked> Auto-detect card and cut away background</label>
+        <div class="row"><button class="btn" id="mg">Merge now</button><button class="btn sm ghost" id="swap">Swap front and back</button></div>
         <input type="file" id="fi" accept="image/*" hidden>
       </div>
 
@@ -74,8 +75,8 @@ input[type=range]{width:100%;accent-color:var(--p)}
           <div><label class="lbl" for="ch">Height (mm)</label><input type="number" id="ch" value="297" min="30" max="1000"></div>
         </div>
         <div class="f"><label for="cwid">Card width <span class="val" id="cwv"></span></label>
-          <input type="range" id="cwid" min="40" max="190" step="0.1" value="85.6">
-          <button class="btn sm ghost" id="actual" style="margin-top:6px">Real size (85.6 mm)</button></div>
+          <input type="range" id="cwid" min="40" max="210" step="0.1" value="85.6">
+          <div class="row" style="margin-top:6px"><button class="btn sm ghost" id="actual">Real size (85.6 mm)</button><button class="btn sm ghost" id="fitw">Fit page width</button></div></div>
         <div class="f"><label for="gap">Gap between cards <span class="val" id="gv"></span></label>
           <input type="range" id="gap" min="0" max="50" step="1" value="10"></div>
         <label class="chk"><input type="checkbox" id="bd" checked> Border around each card</label>
@@ -115,6 +116,7 @@ function drawSlots(){
     el.innerHTML='';
     if(im){
       const t=document.createElement('img'); t.src=im.thumb; t.alt=names[i]; el.appendChild(t);
+      if($('#ac').checked){const sp=document.createElement('span');sp.textContent=im.found?'Card detected and cropped':'Card not found, full photo used';el.appendChild(sp);}
       const r=document.createElement('div'); r.className='row'; r.style.justifyContent='center';
       r.innerHTML='<button class="btn sm ghost" data-a="rot">Rotate</button><button class="btn sm ghost" data-a="del">Remove</button><button class="btn sm ghost" data-a="rep">Replace</button>';
       el.appendChild(r);
@@ -126,23 +128,124 @@ function drawSlots(){
 function setImg(i,file){
   if(!file||!file.type.startsWith('image/'))return;
   const u=URL.createObjectURL(file), im=new Image();
-  im.onload=()=>{ st.img[i]=mk(im); URL.revokeObjectURL(u); drawSlots(); render(); };
+  im.onload=()=>{
+    const k=Math.min(1,3200/Math.max(im.naturalWidth,im.naturalHeight));
+    const s=document.createElement('canvas'); s.width=Math.round(im.naturalWidth*k); s.height=Math.round(im.naturalHeight*k);
+    s.getContext('2d').drawImage(im,0,0,s.width,s.height);
+    URL.revokeObjectURL(u);
+    st.img[i]={src:s,r:0}; build(i); drawSlots(); render();
+  };
   im.onerror=()=>msg('Could not open that file. Use JPG, PNG or WebP.');
   im.src=u;
 }
-function mk(src){
-  const c=document.createElement('canvas'); c.width=src.naturalWidth||src.width; c.height=src.naturalHeight||src.height;
-  c.getContext('2d').drawImage(src,0,0);
-  const t=document.createElement('canvas'), k=Math.min(1,240/Math.max(c.width,c.height));
-  t.width=Math.round(c.width*k); t.height=Math.round(c.height*k);
-  t.getContext('2d').drawImage(c,0,0,t.width,t.height);
-  return {c,thumb:t.toDataURL('image/jpeg',.7)};
+function build(i){
+  const o=st.img[i]; if(!o)return;
+  let b=o.src; o.found=false;
+  if($('#ac').checked){const r=autoCrop(o.src); if(r){b=r;o.found=true;}}
+  for(let n=0;n<o.r;n++)b=rot90(b);
+  o.c=b;
+  const t=document.createElement('canvas'), k=Math.min(1,240/Math.max(b.width,b.height));
+  t.width=Math.round(b.width*k); t.height=Math.round(b.height*k);
+  t.getContext('2d').drawImage(b,0,0,t.width,t.height);
+  o.thumb=t.toDataURL('image/jpeg',.7);
 }
-function rotate(i){
-  const s=st.img[i].c, c=document.createElement('canvas'); c.width=s.height; c.height=s.width;
+function rot90(s){
+  const c=document.createElement('canvas'); c.width=s.height; c.height=s.width;
   const x=c.getContext('2d'); x.translate(c.width/2,c.height/2); x.rotate(Math.PI/2); x.drawImage(s,-s.width/2,-s.height/2);
-  st.img[i]=mk(c); drawSlots(); render();
+  return c;
 }
+function rotate(i){st.img[i].r=(st.img[i].r+1)%4; build(i); drawSlots(); render();}
+
+/* ---------- card detection ---------- */
+function morph(a,w,h,r,dil){
+  const t=new Uint8Array(a.length), o=new Uint8Array(a.length), out=dil?0:1;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    let v=out; for(let k=-r;k<=r;k++){const xx=x+k,q=(xx<0||xx>=w)?out:a[y*w+xx]; if(dil){if(q){v=1;break;}}else if(!q){v=0;break;}}
+    t[y*w+x]=v;
+  }
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    let v=out; for(let k=-r;k<=r;k++){const yy=y+k,q=(yy<0||yy>=h)?out:t[yy*w+x]; if(dil){if(q){v=1;break;}}else if(!q){v=0;break;}}
+    o[y*w+x]=v;
+  }
+  return o;
+}
+function hullOf(pts){
+  pts.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+  const lo=[],up=[];
+  for(const p of pts){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p);}
+  for(let i=pts.length-1;i>=0;i--){const p=pts[i];while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p);}
+  lo.pop();up.pop(); return lo.concat(up);
+}
+function autoCrop(src){
+  try{
+    const k=Math.min(1,260/Math.max(src.width,src.height));
+    const w=Math.max(8,Math.round(src.width*k)), h=Math.max(8,Math.round(src.height*k)), n=w*h;
+    const sc=document.createElement('canvas'); sc.width=w; sc.height=h;
+    const sx=sc.getContext('2d'); sx.drawImage(src,0,0,w,h);
+    const d=sx.getImageData(0,0,w,h).data;
+    // background colour = median of the photo border
+    const ring=[];
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(x<3||y<3||x>=w-3||y>=h-3){const p=(y*w+x)*4;ring.push([d[p],d[p+1],d[p+2]]);}}
+    const med=c=>{const a=ring.map(r=>r[c]).sort((p,q)=>p-q);return a[a.length>>1];};
+    const bg=[med(0),med(1),med(2)];
+    let dist=new Float32Array(n);
+    for(let i=0;i<n;i++){const p=i*4,a=d[p]-bg[0],b=d[p+1]-bg[1],c=d[p+2]-bg[2];dist[i]=Math.sqrt(a*a+b*b+c*c);}
+    // light 3x3 blur
+    const bl=new Float32Array(n);
+    for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){let s=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)s+=dist[(y+j)*w+x+i];bl[y*w+x]=s/9;}
+    dist=bl;
+    // Otsu threshold
+    const H=new Float64Array(64); for(let i=0;i<n;i++)H[Math.min(63,dist[i]/7|0)]++;
+    let tot=0; for(let b=0;b<64;b++)tot+=b*H[b];
+    let wB=0,sB=0,best=-1,tb=0;
+    for(let b=0;b<64;b++){wB+=H[b]; if(!wB)continue; const wF=n-wB; if(!wF)break; sB+=b*H[b]; const mB=sB/wB,mF=(tot-sB)/wF,v=wB*wF*(mB-mF)*(mB-mF); if(v>best){best=v;tb=b;}}
+    const thr=(tb+1)*7; if(thr<20)return null;
+    let m=new Uint8Array(n); for(let i=0;i<n;i++)m[i]=dist[i]>=thr?1:0;
+    m=morph(morph(m,w,h,2,1),w,h,2,0);
+    // largest connected blob
+    const lab=new Int32Array(n), st2=new Int32Array(n); let L=0,bestL=0,bestS=0;
+    for(let s=0;s<n;s++){
+      if(!m[s]||lab[s])continue; L++; let sp=0,sz=0; st2[sp++]=s; lab[s]=L;
+      while(sp){
+        const q=st2[--sp]; sz++; const x=q%w,y=(q/w)|0;
+        if(x>0&&m[q-1]&&!lab[q-1]){lab[q-1]=L;st2[sp++]=q-1;}
+        if(x<w-1&&m[q+1]&&!lab[q+1]){lab[q+1]=L;st2[sp++]=q+1;}
+        if(y>0&&m[q-w]&&!lab[q-w]){lab[q-w]=L;st2[sp++]=q-w;}
+        if(y<h-1&&m[q+w]&&!lab[q+w]){lab[q+w]=L;st2[sp++]=q+w;}
+      }
+      if(sz>bestS){bestS=sz;bestL=L;}
+    }
+    if(!bestL)return null;
+    const pts=[];
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      const q=y*w+x; if(lab[q]!==bestL)continue;
+      if(x===0||y===0||x===w-1||y===h-1||lab[q-1]!==bestL||lab[q+1]!==bestL||lab[q-w]!==bestL||lab[q+w]!==bestL)pts.push([x,y]);
+    }
+    if(pts.length<8)return null;
+    const hull=hullOf(pts); if(hull.length<3)return null;
+    // minimum-area rotated rectangle
+    let r=null;
+    for(let i=0;i<hull.length;i++){
+      const a=hull[i],b=hull[(i+1)%hull.length],ang=Math.atan2(b[1]-a[1],b[0]-a[0]),c=Math.cos(ang),s=Math.sin(ang);
+      let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+      for(const p of hull){const u=p[0]*c+p[1]*s,v=-p[0]*s+p[1]*c; if(u<x0)x0=u; if(u>x1)x1=u; if(v<y0)y0=v; if(v>y1)y1=v;}
+      const A=(x1-x0)*(y1-y0); if(!r||A<r.A)r={A,ang,c,s,x0,x1,y0,y1};
+    }
+    let W=r.x1-r.x0, Hh=r.y1-r.y0, ang=r.ang;
+    const u=(r.x0+r.x1)/2, v=(r.y0+r.y1)/2, cx=u*r.c-v*r.s, cy=u*r.s+v*r.c;
+    if(W<Hh){const t=W;W=Hh;Hh=t;ang+=Math.PI/2;}
+    const ratio=W/Hh, frac=W*Hh/n;
+    if(ratio<1.25||ratio>2.1||frac<0.12||frac>0.93)return null;
+    // cut out and straighten
+    const ow=Math.round(W/k), oh=Math.round(Hh/k), out=document.createElement('canvas'); out.width=ow; out.height=oh;
+    const x=out.getContext('2d'), rr=oh*0.06;
+    x.beginPath(); x.moveTo(rr,0); x.arcTo(ow,0,ow,oh,rr); x.arcTo(ow,oh,0,oh,rr); x.arcTo(0,oh,0,0,rr); x.arcTo(0,0,ow,0,rr); x.closePath(); x.clip();
+    x.translate(ow/2,oh/2); x.rotate(-ang); x.translate(-cx/k,-cy/k); x.drawImage(src,0,0);
+    return out;
+  }catch(e){return null;}
+}
+
 [0,1].forEach(i=>{
   const el=$('#s'+i);
   el.addEventListener('click',e=>{
@@ -173,6 +276,14 @@ seg('#ori','ori');
 $('#ps').onchange=()=>{$('#cust').hidden=$('#ps').value!=='custom';render();};
 ['#cw','#ch','#cwid','#gap','#bd','#lb'].forEach(s=>$(s).addEventListener('input',render));
 $('#actual').onclick=()=>{$('#cwid').value=85.6;render();};
+$('#fitw').onclick=()=>{$('#cwid').value=Math.min(210,pageMM()[0]-2*M);render();};
+$('#ac').addEventListener('change',()=>{[0,1].forEach(build);drawSlots();render();});
+$('#mg').onclick=()=>{
+  [0,1].forEach(build); drawSlots(); render();
+  $('#cv').scrollIntoView({behavior:'smooth',block:'center'});
+  const miss=st.img.some(o=>o&&$('#ac').checked&&!o.found);
+  msg(miss?'Card edges not found on one photo, so the full photo was used. Retake it on a plain, different-coloured background.':'Merged. Choose JPG, PNG or PDF to save.');
+};
 
 function pageMM(){
   let w,h;
