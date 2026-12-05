@@ -75,13 +75,8 @@
       texts[texts.length - 2].nodeValue = TITLE;
       var iconHost = null, first = cl.firstElementChild;
       if (first && !first.contains(texts[texts.length - 1]) && !first.contains(texts[texts.length - 2])) iconHost = first;
-      var big = img(ICON, 52, 15);
-      if (iconHost) {
-        iconHost.textContent = '';
-        iconHost.style.background = 'none'; iconHost.style.padding = '0';
-        iconHost.style.width = '52px'; iconHost.style.height = '52px';
-        iconHost.appendChild(big);
-      } else cl.insertBefore(big, cl.firstChild);
+      /* plain tile like the others: keep its own icon box, just a simple emoji */
+      if (iconHost) { iconHost.textContent = '\uD83D\uDCDC'; }
     }
     go(cl);
     var info = findText(/^\s*Info\s*$/)[0];
