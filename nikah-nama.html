@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نکاح نامہ آن لائن فارم – Shehzad Pic Resize Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbfaf3;--fl:'Noto Nastaliq Urdu',serif;--ff:'Noto Nastaliq Urdu','Noto Sans Arabic',serif;--fd:system-ui,sans-serif;--fs:22px;--ink:#0a1f18;--line:#2f7a62;--bar:#fff;--barink:#222;--bg:#e6efea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a2a2a;--bar:#1c1c1c;--barink:#eee}}
+:root[data-theme="dark"]{--bg:#2a2a2a;--bar:#1c1c1c;--barink:#eee}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif;color:var(--ink)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bar);color:var(--barink);display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px;font-family:system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bar);z-index:30}
+.bar button{font:600 14px system-ui,sans-serif;padding:9px 16px;border-radius:8px;border:1px solid #888;background:transparent;color:inherit;cursor:pointer}
+.bar a.hm{font:600 14px system-ui,sans-serif;padding:9px 16px;border-radius:8px;border:1px solid #888;color:inherit;text-decoration:none}
+.bar .go{background:#1b6b3a;color:#fff;border-color:#1b6b3a}
+#nm,#rec,#tg{font:14px system-ui,sans-serif;padding:8px;border-radius:8px;border:1px solid #9bb;background:transparent;color:inherit;max-width:150px}
+#msg{width:100%;text-align:center;font:13px system-ui,sans-serif;min-width:140px}
+.wrap{transform-origin:top center;display:flex;flex-direction:column;align-items:center;gap:18px;padding:10px 0 30px}
+.sheet{width:820px;background:var(--paper);padding:30px 34px 38px;position:relative;color:#0a1f18;font-family:var(--fl);direction:rtl;box-shadow:0 2px 10px #0004}
+.sheet::before{content:"";position:absolute;left:50%;top:46%;width:360px;height:360px;margin:-180px;border-radius:50%;border:12px solid #e0eee7;pointer-events:none;box-shadow:inset 0 0 0 30px var(--paper),inset 0 0 0 38px #e8f2ed}
+.sheet>*{position:relative}
+.fno{text-align:center;font-size:15px;font-weight:700;line-height:2.1}
+.title{color:#0b4a37;text-align:center;font-size:46px;font-weight:700;line-height:2;margin:0}
+.hd{font-size:16px;font-weight:700;text-align:center;line-height:2.2}
+.top{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.row{display:grid;grid-template-columns:330px 1fr;gap:6px;align-items:end;margin:8px 0;font-size:18.5px;line-height:2.1}
+.row .lb{font-weight:700;color:#07170f;padding-left:10px;align-self:center}
+.row.br .lb{border-left:3px solid #2f7a62;border-radius:14px 0 0 14px;padding:4px 10px 4px 14px;margin-left:4px}
+.row.nn .lb{padding-left:0}
+.fl{display:flex;flex-direction:column}
+.fl .sub{display:flex;align-items:flex-end;gap:6px}
+.fl .sub b{font:700 15px system-ui;width:28px;direction:ltr}
+input.t{flex:1;min-width:0;border:0;border-bottom:2px solid var(--line);background:transparent;font-family:var(--ff);font-size:var(--fs);font-weight:700;color:#0b2f7a;padding:4px 4px 0;height:calc(var(--fs) + 30px);outline:none;unicode-bidi:plaintext;text-align:start}
+input.t:focus{background:rgba(255,244,170,.5)}
+.cn{display:flex;direction:ltr;align-items:center;margin:4px 0}
+.cn input{width:28px;height:38px;border:2px solid var(--line);border-right-width:0;background:rgba(255,255,255,.85);text-align:center;font-weight:800;font-size:23px;font-family:var(--fd);color:#0b2f7a;padding:0;outline:none;border-radius:0}
+.cn i+input,.cn input:last-child{border-right-width:2px}
+.cn i{width:12px;text-align:center;font-style:normal;font-weight:700;border-top:2px solid var(--line);border-bottom:2px solid var(--line);height:38px;line-height:36px;background:rgba(255,255,255,.85)}
+.cn input:focus{background:#fff3b0}
+.cl{font-size:16px;font-weight:700;color:#07170f}
+.oath{font-size:17.5px;font-weight:700;line-height:2.5;text-align:justify;margin:4px 0 14px}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:14px 40px;margin-top:10px}
+.sg .c{font-size:17px;font-weight:700}
+.mohr{text-align:center;font-size:26px;font-weight:700;margin-top:30px}
+.sheet>.ov{position:absolute;z-index:6;touch-action:none;cursor:move;user-select:none;-webkit-user-select:none}
+.ov img{width:100%;height:100%;display:block;pointer-events:none}
+.ov .x,.ov .hd2{display:none;position:absolute}
+.ov.sel{outline:2px dashed #2d8a6a}
+.ov.sel .x{display:flex;top:-14px;right:-14px;width:28px;height:28px;border-radius:50%;background:#c0392b;color:#fff;align-items:center;justify-content:center;font:14px system-ui;cursor:pointer}
+.ov.sel .hd2{display:block;right:-13px;bottom:-13px;width:26px;height:26px;border-radius:50%;background:#2d8a6a;border:2px solid #fff;cursor:nwse-resize;touch-action:none}
+.cap .ov{outline:none!important}.cap .ov .x,.cap .ov .hd2{display:none!important}
+.locked .ov{pointer-events:none}.locked .ov.sel{outline:none}
+#fp{display:grid;gap:10px;background:var(--bar);color:var(--barink);padding:14px;max-width:560px;margin:8px auto;border-radius:10px;font:14px system-ui,sans-serif;box-shadow:0 2px 8px #0003}
+#fp[hidden]{display:none}#fp label{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#fp select{font:14px system-ui;padding:7px;border-radius:8px;border:1px solid #9bb;background:transparent;color:inherit;max-width:240px}
+#pv{background:#fbfaf3;color:#0a1f18;border-radius:8px;padding:6px 12px;line-height:2.4;direction:rtl}
+@media print{.bar{display:none}.wrap{zoom:1!important}body{background:#fff}}
+</style></head><body>
+<div class="bar">
+<a class="hm" href="./">🏠 ہوم</a>
+<input id="nm" placeholder="ریکارڈ کا نام" dir="auto">
+<button id="sv">💾 محفوظ کریں</button>
+<select id="rec"><option value="">محفوظ شدہ ریکارڈ…</option></select>
+<button id="ld">کھولیں</button><button id="dr">حذف</button>
+<select id="tg"><option value="0">صفحہ ۱</option><option value="1">صفحہ ۲</option></select><button id="im">📎 فائل شامل کریں</button><button id="lk">🔒 لاک</button><input type="file" id="fi" hidden multiple accept="image/png,image/jpeg,application/pdf,.png,.jpg,.jpeg,.pdf">
+<button id="fb">🔤 فونٹ</button>
+<button class="go" id="dl">PDF ڈاؤن لوڈ</button>
+<button id="rs">نیا فارم</button>
+<span id="msg"></span>
+</div>
+<div id="fp" hidden><b>🔤 فونٹ کی ترتیب</b>
+<label>لیبل / عنوان کا فونٹ<select id="f1"></select></label>
+<label>بھرائی کی تحریر کا فونٹ<select id="f2"></select></label>
+<label>ہندسوں (CNIC / نمبر) کا فونٹ<select id="f3"></select></label>
+<label>بھرائی کا سائز <span><input type="range" id="f4" min="16" max="34"> <span id="f4v"></span></span></label>
+<div id="pv"><div style="font-family:var(--fl)">نکاح نامہ — دولہا اور دولہن کا نام</div><div style="font-family:var(--ff);font-size:var(--fs);font-weight:700;color:#0b2f7a">محمد علی ولد غلام حسین، سکنہ لاہور</div><div style="font-family:var(--fd);font-size:20px;font-weight:800;direction:ltr;text-align:left;color:#0b2f7a">12345-1234567-1 &nbsp; 0300-1234567</div></div>
+<button id="fr">ڈیفالٹ فونٹ</button></div>
+<div class="wrap" id="wrap"><div class="sheet" id="P1"></div><div class="sheet" id="P2"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const D='۰۱۲۳۴۵۶۷۸۹';
+const n=x=>String(x).replace(/\d/g,d=>D[d]);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const txt=(ph)=>{const i=el('input','t');i.type='text';i.dir='auto';i.autocomplete='off';i.spellcheck=false;i.setAttribute('aria-label',ph||'');return i};
+function cnic(){const w=el('div','cn');const ins=[];
+ for(let k=0;k<13;k++){if(k==5||k==12)w.appendChild(el('i','','–'));
+  const i=el('input');i.maxLength=1;i.inputMode='numeric';i.pattern='[0-9]';ins.push(i);w.appendChild(i);
+  i.addEventListener('input',()=>{i.value=i.value.replace(/\D/g,'');if(i.value&&ins[k+1])ins[k+1].focus()});
+  i.addEventListener('keydown',e=>{if(e.key=='Backspace'&&!i.value&&ins[k-1]){ins[k-1].focus()}});
+  i.addEventListener('paste',e=>{const s=(e.clipboardData.getData('text')||'').replace(/\D/g,'');if(s.length>1){e.preventDefault();ins.forEach((x,j)=>x.value=s[j]||'')}})}
+ return w}
+// field kinds: t = text line, c = CNIC boxes, 2 = two numbered text lines
+function fields(spec){const f=el('div','fl');
+ for(const s of spec){
+  if(s=='t')f.appendChild(txt());
+  else if(s=='c'){f.appendChild(el('div','cl','قومی شناختی کارڈ نمبر'));f.appendChild(cnic())}
+  else if(s=='w'){for(const k of [1,2]){const r=el('div','sub','<b>('+k+')</b>');r.appendChild(txt());f.appendChild(r)}}
+ }return f}
+function row(num,label,spec){const r=el('div','row'+(spec.length>1||spec[0]=='w'?' br':'')+(num?'':' nn'));r.appendChild(el('div','lb',(num?(typeof num=='number'?n(num):num)+'۔ ':'')+label));r.appendChild(fields(spec));return r}
+const P1=document.getElementById('P1'),P2=document.getElementById('P2');
+P1.append(el('div','fno','فارم نمبر ۱<br>(دیکھئے قاعدہ نمبر ۸ اور ۹)'));
+P1.append(el('div','hd','مسلم عائلی قوانین آرڈیننس ۱۹۶۱ کی دفعہ ۵ کے تحت اور قواعد نمبر ۸ اور ۹ کے تحت نمونہ فارم'));
+P1.append(el('h1','title','نکاح نامہ'));
+const hdr=el('div','top');
+[['۱۔ وارڈ / موضع / یونین کونسل'],['تحصیل / ضلع جس میں شادی وقوع پذیر ہوئی']].forEach(([l])=>{const d=el('div','row nn',''),b=el('div','lb',l);d.style.gridTemplateColumns='150px 1fr';d.append(b,fields(['t']));hdr.append(d)});
+P1.append(hdr);
+const Q1=[
+[2,'دولہا اور اس کے والد کا نام معہ ان کی سکونت بالترتیب',['t','t','c']],
+[3,'دولہا کی عمر یا تاریخ پیدائش',['t']],
+[4,'دولہن اور اس کے والد کا نام معہ ان کی سکونت بالترتیب',['t','t','c']],
+[5,'آیا دولہن کنواری ہے یا بیوہ یا مطلقہ',['t']],
+['۵ (الف)','اگر دولہن بیوہ یا مطلقہ ہے اور اس کے بچے ہیں تو ان کی تعداد اور نام',['t','t']],
+[6,'دولہن کی عمر یا تاریخ پیدائش',['t']],
+[7,'اگر دولہن کی طرف سے کوئی وکیل مقرر کیا گیا ہے تو اس کا نام معہ ولدیت و سکونت',['t','t']],
+[8,'دولہن کے وکیل کے تقرر کے بارے میں گواہوں کے نام معہ ولدیت، سکونت اور ان کی دولہن کے ساتھ رشتہ داری',['w']],
+[9,'اگر دولہا کی طرف سے کوئی وکیل مقرر کیا گیا ہے تو اس کا نام معہ ولدیت و سکونت',['t','t']],
+[10,'دولہا کے وکیل کے تقرر کے بارے میں گواہوں کے نام معہ ولدیت و سکونت',['w']],
+[11,'شادی کے گواہوں کے نام معہ ولدیت و سکونت',['w']],
+[12,'شادی سرانجام پانے کی تاریخ',['t']],
+[13,'مہر کی رقم',['t']],
+[14,'مہر کی کتنی رقم معجل اور کتنی غیر معجل',['t']],
+[15,'آیا مہر کا کچھ حصہ شادی کے موقع پر ادا کیا گیا ہے؟ اگر کیا گیا ہے تو کس قدر',['t','t']],
+[16,'آیا مہر کے عوض میں کوئی جائیداد دی گئی ہے؟ اگر دی گئی ہے تو اس جائیداد کی ماہیت اور اس کی قیمت جو دونوں فریقین کے مابین طے پائی',['t','t']]
+];
+Q1.forEach(q=>P1.append(row(...q)));
+const Q2=[
+[17,'خاص شرائط اگر کوئی ہوں',['t']],
+[18,'آیا شوہر نے طلاق کا حق بیوی کو تفویض کر دیا ہے؟ اگر کر دیا ہے تو کن شرائط کے تحت',['t','t']],
+[19,'آیا شوہر کے حق طلاق پر کوئی پابندی لگائی گئی ہے',['t']],
+[20,'آیا شادی کے موقع پر مہر کے علاوہ کوئی دستاویز تیار کی گئی؟ اگر کی گئی ہے تو اس کی تفصیل',['t','t']],
+[21,'آیا دولہا کی پہلے سے کوئی بیوی موجود ہے؟ اگر ہے تو کیا اس نے دوسری شادی کے لیے مسلم عائلی قوانین آرڈیننس ۱۹۶۱ کے تحت مصالحتی کونسل سے اجازت حاصل کی ہے',['t','t']],
+['۲۱ (الف)','آیا دولہا اور دولہن میں سے کوئی طلاق یافتہ ہے؟',['t']],
+['۲۱ (ب)','آیا دولہا یا دولہن طلاق یافتہ ہے؟ اگر ہاں تو اس کے بچوں کی تعداد اور نام',['t','t']],
+[22,'نمبر و تاریخ مراسلہ جس کے ذریعے مصالحتی کونسل سے دوسری شادی کی اجازت ملی',['t','t']],
+[23,'نکاح خواں کا نام اور ولدیت معہ سکونت',['t','t']],
+[24,'شادی کو رجسٹر کرانے کی تاریخ',['t']],
+[25,'فیس رجسٹریشن جو داخل کی گئی',['t']]
+];
+Q2.forEach(q=>P2.append(row(...q)));
+const h2=el('h2','title','حلف نامہ');h2.style.fontSize='24px';P2.append(h2);
+P2.append(el('div','oath','۲۶۔ میں ................. مسلمان ہوں اور حلفیہ بیان کرتا ہوں کہ شادی کے وقت دولہا اور دولہن کی رضامندی اور آزادانہ منظوری سے یہ نکاح عمل میں آیا۔ دولہا اور دولہن دونوں بالغ ہیں اور ان کے درمیان کوئی شرعی یا قانونی رکاوٹ نہیں۔ اس نکاح نامہ میں درج تمام اندراجات میرے علم و یقین کے مطابق درست ہیں۔ مجھے معلوم ہے کہ غلط بیانی قابل سزا جرم ہے۔'));
+const sigs=[['دولہا یا اس کے وکیل کے دستخط',0],['دولہن یا اس کے وکیل کے دستخط',0],['دولہا کے وکیل کے تقرر کے گواہان کے دستخط (۱)',1],['دولہن کے وکیل کے تقرر کے گواہان کے دستخط (۱)',1],['دولہا کے وکیل کے تقرر کے گواہان کے دستخط (۲)',1],['دولہن کے وکیل کے تقرر کے گواہان کے دستخط (۲)',1],['شادی کے گواہان کے دستخط (۱)',1],['شادی کے گواہان کے دستخط (۲)',1],['نکاح خواں کے دستخط',1],['نکاح رجسٹرار کے دستخط اور مہر',0]];
+const sg=el('div','sg');
+sigs.forEach(([t,c])=>{const d=el('div','c',t);d.appendChild(txt());if(c){d.appendChild(el('div','cl','شناختی کارڈ نمبر'));d.appendChild(cnic())}sg.appendChild(d)});
+P2.append(sg);P2.append(el('div','mohr','مہر'));
+
+const wrap=document.getElementById('wrap'),sheets=[P1,P2],msg=document.getElementById('msg');
+function fit(){wrap.style.zoom=Math.min(1,(window.innerWidth-8)/820)}
+fit();addEventListener('resize',fit);
+const $=id=>document.getElementById(id),ins=()=>[...document.querySelectorAll('.sheet input')];
+const say=t=>{msg.textContent=t};
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const vals=()=>ins().map(i=>i.value),fill=v=>ins().forEach((i,k)=>i.value=(v&&v[k])||'');
+function list(sel){const r=LS.get('nikah:rec')||{},s=$('rec');s.innerHTML='<option value="">محفوظ شدہ ریکارڈ…</option>';Object.keys(r).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k;s.appendChild(o)});if(sel)s.value=sel}
+let tm;document.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>LS.set('nikah:draft',vals()),400)});
+const dr=LS.get('nikah:draft');if(dr){fill(dr)}list();
+$('sv').onclick=()=>{let nm=$('nm').value.trim();if(!nm)nm=(ins().find(i=>i.classList.contains('t')&&i.value)||{}).value||'';nm=(nm||'ریکارڈ').slice(0,40);
+ const r=LS.get('nikah:rec')||{};r[nm]={v:vals(),o:getOv(),t:Date.now()};
+ let ok=LS.set('nikah:rec',r),note='';if(!ok&&r[nm].o.length){r[nm].o=[];ok=LS.set('nikah:rec',r);note=' — فائلیں زیادہ بڑی تھیں، صرف تحریر محفوظ ہوئی'}
+ if(ok){list(nm);$('nm').value=nm;say('محفوظ ہو گیا ✔ ('+nm+')'+note)}else say('محفوظ نہیں ہو سکا — براؤزر سٹوریج بند ہے')};
+$('ld').onclick=()=>{const k=$('rec').value,r=LS.get('nikah:rec')||{};if(!k||!r[k])return say('پہلے فہرست سے ریکارڈ چنیں');fill(r[k].v);setOv(r[k].o);$('nm').value=k;LS.set('nikah:draft',vals());say('کھل گیا ✔')};
+let dc=0;$('dr').onclick=()=>{const k=$('rec').value;if(!k)return say('پہلے ریکارڈ چنیں');if(!dc){dc=1;say('حذف کرنے کے لیے دوبارہ دبائیں');setTimeout(()=>dc=0,3000);return}dc=0;const r=LS.get('nikah:rec')||{};delete r[k];LS.set('nikah:rec',r);list();say('حذف ہو گیا')};
+let rc=0;$('rs').onclick=()=>{if(!rc){rc=1;say('خالی فارم کے لیے دوبارہ دبائیں (محفوظ ریکارڈ نہیں مٹے گا)');setTimeout(()=>rc=0,3000);return}rc=0;fill();setOv([]);$('nm').value='';LS.set('nikah:draft',vals());say('نیا خالی فارم')};
+
+// ---- فائل امپورٹ (PNG / JPG / JPEG / PDF) ----
+const ovs=()=>[...document.querySelectorAll('.ov')],zm=()=>parseFloat(wrap.style.zoom)||1;
+function pick(o){ovs().forEach(x=>x.classList.toggle('sel',x===o))}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.ov'))pick(null)});
+function addOv(src,pg,o){const im=new Image();
+ im.onload=()=>{const r=im.naturalHeight/im.naturalWidth,w=o?o.w:Math.min(420,im.naturalWidth),h=o?o.h:w*r,k=ovs().length;
+  const d=el('div','ov');d.style.cssText='left:'+(o?o.x:60+k*18)+'px;top:'+(o?o.y:150+k*18)+'px;width:'+w+'px;height:'+h+'px';
+  im.draggable=false;const x=el('span','x','✕'),hd=el('span','hd2');d.append(im,x,hd);sheets[pg].append(d);if(!o)pick(d);
+  x.onpointerdown=e=>{e.stopPropagation();d.remove();say('فائل ہٹا دی')};
+  const drag=(t,fn)=>t.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();pick(d);t.setPointerCapture(e.pointerId);
+   const sx=e.clientX,sy=e.clientY,L=d.offsetLeft,T=d.offsetTop,W=d.offsetWidth,z=zm();
+   const mv=v=>fn((v.clientX-sx)/z,(v.clientY-sy)/z,L,T,W),up=()=>{t.removeEventListener('pointermove',mv);t.removeEventListener('pointerup',up);t.removeEventListener('pointercancel',up)};
+   t.addEventListener('pointermove',mv);t.addEventListener('pointerup',up);t.addEventListener('pointercancel',up)});
+  drag(d,(dx,dy,L,T)=>{d.style.left=L+dx+'px';d.style.top=T+dy+'px'});
+  drag(hd,(dx,dy,L,T,W)=>{const nw=Math.max(40,W+dx);d.style.width=nw+'px';d.style.height=nw*r+'px'})};
+ im.src=src}
+const getOv=()=>ovs().map(d=>({p:sheets.indexOf(d.parentNode),x:d.offsetLeft,y:d.offsetTop,w:d.offsetWidth,h:d.offsetHeight,s:d.querySelector('img').src}));
+const setOv=a=>{ovs().forEach(d=>d.remove());(a||[]).forEach(o=>addOv(o.s,o.p,o))};
+const rd=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.onerror=()=>r(null);x.readAsDataURL(f)});
+const shrink=(src,ty)=>new Promise(res=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1600/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=i.naturalWidth*k;c.height=i.naturalHeight*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);res(c.toDataURL(ty=='image/png'?'image/png':'image/jpeg',.9))};i.onerror=()=>res(null);i.src=src});
+const loadJs=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('PDF ریڈر لوڈ نہیں ہوا'));document.head.appendChild(s)});
+async function importFile(f){const pg=+$('tg').value,nm=f.name.toLowerCase();
+ if(f.type=='application/pdf'||nm.endsWith('.pdf')){
+  if(!window.pdfjsLib){await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}
+  const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,m=Math.min(doc.numPages,10);
+  for(let k=1;k<=m;k++){const p=await doc.getPage(k),vp=p.getViewport({scale:1.6}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await p.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;addOv(c.toDataURL('image/jpeg',.9),pg)}
+ }else{const d=await rd(f),s=d&&await shrink(d,f.type);if(!s)throw new Error('تصویر نہیں کھل سکی');addOv(s,pg)}}
+$('im').onclick=()=>$('fi').click();
+$('fi').onchange=async e=>{const fs=[...e.target.files];e.target.value='';let bad=0;
+ for(const f of fs){say('کھل رہی ہے: '+f.name);try{await importFile(f)}catch(err){bad++;say('شامل نہیں ہوئی: '+(err.message||err))}}
+ if(fs.length&&!bad)say('فائل شامل ہو گئی ✔ — کھینچ کر کہیں بھی رکھیں، ہرے کونے سے سائز بدلیں، ✕ سے ہٹائیں')};
+$('lk').onclick=()=>{const l=wrap.classList.toggle('locked');$('lk').textContent=l?'🔓 ان لاک':'🔒 لاک';pick(null);say(l?'فائلیں لاک ہیں — اب فارم میں لکھ سکتے ہیں':'فائلیں دوبارہ ایڈجسٹ ہو سکتی ہیں')};
+
+// ---- فونٹ ٹیب ----
+const UF=['Noto Nastaliq Urdu','Gulzar','Noto Naskh Arabic','Amiri','Lateef','Scheherazade New','Harmattan','Noto Sans Arabic','Noto Kufi Arabic'],DF=['System','Inter','Roboto Mono','Poppins','Oswald','Share Tech Mono','Source Code Pro','Montserrat'];
+const FD0={f1:'Noto Nastaliq Urdu',f2:'Noto Nastaliq Urdu',f3:'System',f4:22},FD=Object.assign({},FD0,LS.get('nikah:font')||{});
+const stack=(n,u)=>n=='System'?'system-ui,sans-serif':'"'+n+'",'+(u?'"Noto Nastaliq Urdu","Noto Sans Arabic",serif':'system-ui,sans-serif');
+const fl=new Set(['Noto Nastaliq Urdu','System']);
+async function loadF(n){if(fl.has(n))return;fl.add(n);const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+n.replace(/ /g,'+')+'&display=swap';document.head.appendChild(l);
+ try{await new Promise(ok=>{l.onload=ok;l.onerror=ok;setTimeout(ok,4000)});await document.fonts.load('16px "'+n+'"','محمد 123')}catch(e){}}
+async function applyF(){const S=document.documentElement.style;await Promise.all([loadF(FD.f1),loadF(FD.f2),loadF(FD.f3)]);
+ S.setProperty('--fl',stack(FD.f1,1));S.setProperty('--ff',stack(FD.f2,1));S.setProperty('--fd',stack(FD.f3,0));S.setProperty('--fs',FD.f4+'px');LS.set('nikah:font',FD)}
+function syncF(){['f1','f2','f3'].forEach(k=>$(k).value=FD[k]);$('f4').value=FD.f4;$('f4v').textContent=FD.f4+'px'}
+[['f1',UF],['f2',UF],['f3',DF]].forEach(([id,a])=>{const s=$(id);a.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;s.appendChild(o)});s.onchange=()=>{FD[id]=s.value;applyF()}});
+$('f4').oninput=e=>{FD.f4=+e.target.value;$('f4v').textContent=FD.f4+'px';applyF()};
+$('fb').onclick=()=>{$('fp').hidden=!$('fp').hidden};
+$('fr').onclick=()=>{Object.assign(FD,FD0);syncF();applyF()};
+syncF();applyF();
+$('dl').onclick=async()=>{
+  const empty=[...document.querySelectorAll('input.t')].filter(i=>!i.value.trim()).length;
+  say('PDF بن رہی ہے…'+(empty?' ('+n(empty)+' خانے خالی ہیں)':''));
+  const z=wrap.style.zoom;wrap.style.zoom=1;wrap.classList.add('cap');pick(null);
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  let pdf;
+  try{
+    if(!window.html2canvas||!window.jspdf)throw new Error('PDF لائبریری لوڈ نہیں ہوئی، صفحہ ریفریش کریں');
+    try{await document.fonts.ready}catch(e){}
+    for(let k=0;k<sheets.length;k++){
+      const src=ins();
+      const c=await html2canvas(sheets[k],{scale:2,backgroundColor:'#fbfaf3',useCORS:true,logging:false,onclone:doc=>{
+        [...doc.querySelectorAll('.sheet input')].forEach((d,i)=>{const o=src[i],cs=getComputedStyle(o),r=doc.createElement('div');
+          if(d.closest('.cn')){r.style.cssText='width:'+cs.width+';height:'+cs.height+';box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:2px solid #2f7a62;border-right-width:'+cs.borderRightWidth+';background:rgba(255,255,255,.9);font-weight:800;font-size:'+cs.fontSize+';font-family:'+cs.fontFamily+';color:#0b2f7a;line-height:1';r.textContent=d.value}
+          else{const sub=d.parentNode.classList.contains('sub');r.style.cssText=(sub?'flex:1;min-width:0;':'width:100%;')+'box-sizing:border-box;border-bottom:2px solid #2f7a62;min-height:'+cs.height+';padding:0 4px 2px;font-family:'+cs.fontFamily+';font-size:'+cs.fontSize+';font-weight:700;color:#0b2f7a;line-height:2.6;unicode-bidi:plaintext;text-align:start;white-space:pre-wrap;word-break:break-word';r.textContent=d.value||'\u00a0'}
+          d.replaceWith(r)})}});
+      const w=c.width/2,h=c.height/2;
+      if(!pdf)pdf=new window.jspdf.jsPDF({orientation:'p',unit:'px',format:[w,h],compress:true});else pdf.addPage([w,h],'p');
+      pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,w,h);
+    }
+  }catch(e){wrap.style.zoom=z;wrap.classList.remove('cap');return say('PDF نہیں بن سکی: '+(e.message||e))}
+  wrap.style.zoom=z;wrap.classList.remove('cap');
+  const blob=pdf.output('blob');
+  try{
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nikah-nama.pdf';document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),60000);say('PDF ڈاؤن لوڈ ہو گئی ✔');
+  }catch(e){say('ڈاؤن لوڈ نہیں ہوا — دوبارہ کوشش کریں')}
+};
+</script>
+</body></html>
