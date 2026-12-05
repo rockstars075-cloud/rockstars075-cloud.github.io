@@ -240,12 +240,12 @@ $('dl').onclick=async()=>{
   wrap.style.zoom=z;wrap.classList.remove('cap');
   const blob=pdf.output('blob');
   try{
-    const d=await claude.use('downloads');
+    const d=(typeof claude!=='undefined'&&claude&&claude.use)?await claude.use('downloads'):null;
     if(!d)throw {code:'unavailable'};
     await d.save({filename:'nikah-nama.pdf',data:blob});say('PDF محفوظ ہو گئی ✔');
   }catch(e){
     if(e&&e.code=='declined')return say('آپ نے ڈاؤن لوڈ منسوخ کیا');
-    if(e&&e.code=='unavailable'||e&&e.code=='host_unavailable'){try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nikah-nama.pdf';document.body.appendChild(a);a.click();a.remove();return say('PDF ڈاؤن لوڈ شروع')}catch(x){}}
+    if(e&&e.code=='unavailable'||e&&e.code=='host_unavailable'){try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nikah-nama.pdf';a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},60000);return say('PDF ڈاؤن لوڈ شروع')}catch(x){}}
     say('ڈاؤن لوڈ نہیں ہوا ('+((e&&e.code)||e)+') — آرٹیفیکٹ کو براؤزر میں کھولیں')}
 };
 </script>
